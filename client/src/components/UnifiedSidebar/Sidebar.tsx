@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { NavLink } from '~/common';
+import { useActivePanel, resolveActivePanel, DEFAULT_PANEL } from '~/Providers';
 import { isRtlElement } from '~/hooks/Nav/useDirection';
 import SidePanelNav from '~/components/SidePanel/Nav';
 import ExpandedPanel from './ExpandedPanel';
@@ -30,17 +31,22 @@ function Sidebar({
   onResizeStart: (e: React.MouseEvent<HTMLElement>) => void;
   onResizeKeyboard: (direction: 'shrink' | 'grow') => void;
 }) {
+  /** GOVEXA: panel GOVEXA tự có logo, nút thu gọn và tài khoản, nên ẩn thanh icon khi nó mở. */
+  const { active } = useActivePanel();
+  const showRail = !expanded || resolveActivePanel(active, links) !== DEFAULT_PANEL;
   return (
     <>
       <div className="flex h-full w-full overflow-hidden">
-        <ExpandedPanel
-          links={links}
-          expanded={expanded}
-          onCollapse={onCollapse}
-          onExpand={onExpand}
-          onLeaveInsights={onLeaveInsights}
-          switchToHistory={switchToHistory}
-        />
+        {showRail && (
+          <ExpandedPanel
+            links={links}
+            expanded={expanded}
+            onCollapse={onCollapse}
+            onExpand={onExpand}
+            onLeaveInsights={onLeaveInsights}
+            switchToHistory={switchToHistory}
+          />
+        )}
         <nav
           className={cn(
             /** The resize separator at the inline end is transparent until hovered, so

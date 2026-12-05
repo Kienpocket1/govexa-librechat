@@ -39,6 +39,8 @@ export * from './permissions';
 export * from './roles';
 /* types (exports schemas from `./types` as they contain needed in other defs) */
 export * from './types';
+/* GOVEXA */
+export * from './govexa';
 export * from './types/agents';
 export * from './types/responseAccounting';
 export * from './types/assistants';

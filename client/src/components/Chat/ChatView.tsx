@@ -25,8 +25,9 @@ import ConversationStarters from './Input/ConversationStarters';
 import ProjectBadge from '~/components/Projects/ProjectBadge';
 import { OwnerTextProvider } from './Messages/PrivateText';
 import { TargetContext } from '~/Providers/TargetContext';
+import { useAddedResponse, useLocalize } from '~/hooks';
+import GovexaHome from '~/components/Govexa/Home';
 import useTarget from '~/hooks/Chat/target';
-import { useAddedResponse } from '~/hooks';
 import Presentation from './Presentation';
 import WelcomeBackdrop from './Backdrop';
 import ChatForm from './Input/ChatForm';
@@ -54,8 +55,12 @@ function renderFooter(placement: 'full' | 'composer' | 'band') {
     return <Footer configuredOnly />;
   }
   if (placement === 'composer') {
+    /* GOVEXA: dưới ô nhập ở trang chủ là kỹ năng thường dùng và việc cần chú ý. */
     return (
-      <Footer className="text-text-muted hidden flex-wrap items-center justify-center gap-2 px-2 pb-2 text-center text-xs sm:flex" />
+      <>
+        <GovexaHome />
+        <Footer className="text-text-muted hidden flex-wrap items-center justify-center gap-2 px-2 pb-2 text-center text-xs sm:flex" />
+      </>
     );
   }
   return <Footer />;
@@ -77,6 +82,7 @@ function ChatViewPane({
   messages: TMessage[] | null;
   isLoading: boolean;
 }) {
+  const localize = useLocalize();
   const rootSubmission = useAtomValue(submissionByIndex(index));
   const { saveDrafts } = useChatSettings();
   const enterToSend = useRecoilValue(store.enterToSend);
@@ -198,7 +204,11 @@ function ChatViewPane({
                                 <ChatForm
                                   index={index}
                                   routePending={routePending}
-                                  placeholder={placeholder}
+                                  placeholder={
+                                    /* GOVEXA */ isLanding
+                                      ? localize('com_govexa_composer_placeholder')
+                                      : placeholder
+                                  }
                                   project={project}
                                   isLandingPage={isLanding}
                                   enterToSend={enterToSend}

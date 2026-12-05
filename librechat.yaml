@@ -1,0 +1,120 @@
+# GOVEXA – cấu hình LibreChat (chỉ phần giao diện). Endpoint LLM: anh Đô nối sau.
+version: 1.3.19
+cache: true
+
+interface:
+  customWelcome: 'Hôm nay cần hỗ trợ việc gì?'
+  landingHeading: greeting
+  # GOVEXA: 'composer' để ChatView đặt kỹ năng thường dùng và việc cần chú ý dưới ô nhập.
+  landingFooter: composer
+  modelSelect: true
+  parameters: false
+  presets: false
+  multiConvo: false
+  mascot: false
+  marketplace:
+    use: false
+  # Màu đo từ ảnh thiết kế anh Huy (govexa-design/ban-lam-viec.webp).
+  theme:
+    version: 1
+    name: govexa
+    modes:
+      light:
+        colors:
+          rgb-text-primary: '26 37 70'          # #1a2546 chữ chính
+          rgb-text-secondary: '86 92 108'       # #565c6c
+          rgb-text-secondary-alt: '86 92 108'
+          rgb-text-tertiary: '102 107 121'      # #666b79 dòng phụ
+          rgb-link: '26 35 126'                 # #1a237e navy tiêu đề
+          rgb-link-hover: '3 117 108'
+          rgb-accent-primary: '3 117 108'       # #03756c xanh lá nút chính
+          rgb-accent-primary-hover: '2 95 88'
+          rgb-ring-primary: '3 117 108'
+          rgb-focus-outline: '3 117 108'
+          rgb-focus-control: '3 117 108'
+          rgb-button-primary: '3 117 108'
+          rgb-button-primary-hover: '2 95 88'
+          rgb-surface-submit: '3 117 108'
+          rgb-surface-submit-hover: '2 95 88'
+          rgb-surface-sidebar: '227 244 254'    # #e3f4fe nền sidebar
+          rgb-surface-nav-hover: '207 238 248'
+          rgb-surface-nav-selected: '192 249 237' # #c0f9ed mục đang chọn
+          rgb-header-primary: '245 248 254'     # #f5f8fe thanh trên
+          rgb-header-hover: '235 241 247'
+          rgb-header-button-hover: '235 241 247'
+          rgb-surface-primary: '255 255 255'
+          rgb-surface-primary-alt: '255 255 255'
+          rgb-presentation: '255 255 255'
+          rgb-surface-chat: '255 255 255'
+          rgb-surface-composer: '255 255 255'
+          rgb-surface-card: '255 255 255'
+          rgb-surface-card-hover: '246 250 253'
+          rgb-border-light: '226 232 240'       # #e2e8f0 viền thẻ
+          rgb-border-medium: '214 222 232'
+        appearance:
+          controlRadius: '0.625rem'
+          surfaceRadius: '0.75rem'
+      dark:
+        colors:
+          rgb-text-primary: '230 238 245'
+          rgb-link: '150 190 255'
+          rgb-link-hover: '94 214 194'
+          rgb-accent-primary: '45 175 155'
+          rgb-accent-primary-hover: '70 195 175'
+          rgb-ring-primary: '45 175 155'
+          rgb-focus-outline: '45 175 155'
+          rgb-focus-control: '45 175 155'
+          rgb-button-primary: '20 140 124'
+          rgb-button-primary-hover: '30 160 142'
+          rgb-surface-submit: '20 140 124'
+          rgb-surface-submit-hover: '30 160 142'
+          rgb-surface-sidebar: '14 28 40'
+          rgb-surface-nav-hover: '22 42 56'
+          rgb-surface-nav-selected: '16 74 68'
+          rgb-header-primary: '17 24 36'
+          rgb-surface-primary: '17 24 36'
+          rgb-surface-primary-alt: '17 24 36'
+          rgb-presentation: '17 24 36'
+          rgb-surface-chat: '17 24 36'
+          rgb-border-light: '40 52 68'
+          rgb-border-medium: '52 66 84'
+        appearance:
+          controlRadius: '0.625rem'
+          surfaceRadius: '0.75rem'
+    # ponytail: Inter có sẵn trong gói và đủ dấu tiếng Việt, nên không thêm Be Vietnam Pro.
+
+# GOVEXA: LLM thử nghiệm qua cổng DevQuota (anh Huy cấp, 01/12/2026). Tương thích OpenAI.
+# Đây là dịch vụ NGOÀI: chỉ dùng dữ liệu giả, không đưa tài liệu thật của xã.
+# Khóa đặt trong .env: GOVEXA_LLM_API_KEY. Đổi sang model của viện thì sửa baseURL/models ở đây.
+endpoints:
+  custom:
+    - name: 'GOVEXA'
+      apiKey: '${GOVEXA_LLM_API_KEY}'
+      baseURL: 'https://sv.devquote.shop/v1'
+      models:
+        default: ['gpt-6.1-terra', 'gpt-6-luna', 'claude-haiku-4-5']
+        fetch: false
+      titleConvo: false
+      modelDisplayLabel: 'GOVEXA'
+
+# GOVEXA: mặc định gpt-6.1-terra; gpt-6-luna để tổng hợp nhanh/rẻ hơn.
+modelSpecs:
+  prioritize: true
+  list:
+    - name: 'govexa'
+      label: 'GOVEXA (Terra)'
+      default: true
+      preset:
+        endpoint: 'GOVEXA'
+        model: 'gpt-6.1-terra'
+    - name: 'govexa-luna'
+      label: 'GOVEXA (Luna)'
+      preset:
+        endpoint: 'GOVEXA'
+        model: 'gpt-6-luna'
+    # Tạm thời: 02/12/2026 Terra/Luna trả upstream_error phía DevQuota, Haiku chạy được.
+    - name: 'govexa-haiku'
+      label: 'GOVEXA (Haiku, tạm)'
+      preset:
+        endpoint: 'GOVEXA'
+        model: 'claude-haiku-4-5'

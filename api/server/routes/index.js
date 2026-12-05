@@ -39,6 +39,7 @@ const oauth = require('./oauth');
 const files = require('./files');
 const share = require('./share');
 const tags = require('./tags');
+const govexa = require('./govexa');
 const auth = require('./auth');
 const keys = require('./keys');
 const user = require('./user');
@@ -67,6 +68,7 @@ module.exports = {
   apiKeys,
   user,
   tags,
+  govexa,
   roles,
   oauth,
   files,

@@ -3980,6 +3980,8 @@ export function supportsConversationTitleOwnership(config?: {
 
 export type TStartupConfig = {
   conversationTitleOwnershipVersion?: typeof CONVERSATION_TITLE_OWNERSHIP_VERSION;
+  /** GOVEXA: tên đơn vị hiện ở thanh trên (env GOVEXA_ORG_NAME). */
+  orgName?: string;
   appTitle: string;
   socialLogins?: string[];
   langfuseFanoutEnabled?: boolean;

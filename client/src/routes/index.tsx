@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
+import type { ComponentType } from 'react';
 import {
   Login,
   VerifyEmail,
@@ -44,6 +45,14 @@ const loadInsightsView = () =>
   importWithRecovery(() => import('~/components/Insights')).then((m) => ({
     Component: m.default,
   }));
+
+/** GOVEXA: Phối hợp, Định kỳ, Trao đổi, Phòng ban. */
+const govexaPage = (load: () => Promise<{ default: ComponentType }>) => () =>
+  importWithRecovery(load).then((m) => ({ Component: m.default }));
+const loadGovexaTasks = govexaPage(() => import('~/components/Govexa/Tasks'));
+const loadGovexaRecurring = govexaPage(() => import('~/components/Govexa/Recurring'));
+const loadGovexaMessages = govexaPage(() => import('~/components/Govexa/Messages'));
+const loadGovexaDepartments = govexaPage(() => import('~/components/Govexa/Departments'));
 
 const loadProjectsView = () =>
   importWithRecovery(() => import('~/components/Projects')).then((m) => ({
@@ -207,6 +216,10 @@ export const router = createBrowserRouter(
                   path: 'projects',
                   lazy: loadProjectsView,
                 },
+                { path: 'tasks', lazy: loadGovexaTasks },
+                { path: 'recurring', lazy: loadGovexaRecurring },
+                { path: 'messages', lazy: loadGovexaMessages },
+                { path: 'departments', lazy: loadGovexaDepartments },
                 {
                   path: 'projects/:projectId',
                   lazy: loadProjectWorkspace,

@@ -4,6 +4,7 @@ import { useRecoilValue } from 'recoil';
 import type { InfiniteQueryObserverResult } from '@tanstack/react-query';
 import type { ConversationListResponse } from 'librechat-data-provider';
 import type { List } from 'react-virtualized';
+import type { ReactNode } from 'react';
 import {
   useProjectsInfiniteQuery,
   useConversationsInfiniteQuery,
@@ -37,7 +38,8 @@ import store from '~/store';
 
 const chatsHeaderTrailing = <ChatFilterMenu />;
 
-const ConversationsSection = memo(() => {
+/** GOVEXA: `lead` là menu GOVEXA, cuộn cùng danh sách; khi có lead, ô tìm nằm ngay dưới nó. */
+const ConversationsSection = memo(({ lead }: { lead?: ReactNode }) => {
   const localize = useLocalize();
   const isSmallScreen = useDrawerViewport();
   const { setSidebarOpen } = useSidebarToggle();
@@ -227,7 +229,7 @@ const ConversationsSection = memo(() => {
         {/* The search field owns this row alone; filtering and ordering moved beside the
           Chats heading, where the list they act on is labelled. On mobile the field
           itself lives in the drawer's bottom bar, within thumb reach. */}
-        {!isSmallScreen && search.enabled && (
+        {lead == null && !isSmallScreen && search.enabled && (
           <div className="flex items-center px-3">
             <SearchBar isSmallScreen={isSmallScreen} />
           </div>
@@ -240,6 +242,12 @@ const ConversationsSection = memo(() => {
             {/* `min-h-full` keeps the sections filling a tall sidebar, so the chats
             list still claims the space below them when there is little to show. */}
             <div ref={setScrollContent} className="flex min-h-full flex-col">
+              {lead}
+              {lead != null && !isSmallScreen && search.enabled && (
+                <div className="flex items-center px-3 pb-1">
+                  <SearchBar isSmallScreen={isSmallScreen} />
+                </div>
+              )}
               {!search.query && (
                 <ProjectsSection toggleNav={toggleNav} isAuthenticated={isAuthenticated} />
               )}

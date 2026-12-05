@@ -1,0 +1,16 @@
+# GOVEXA: dựng trên image chính thức v0.8.9, chỉ thay phần đã fork.
+# Dockerfile gốc build lại cả monorepo trong Alpine và lỗi binding rolldown musl,
+# nên các package và client được build ở máy dev rồi chép vào đây. Trước khi build image:
+#   npm run build:data-provider && npm run build:data-schemas && npm run build:api \
+#     && npm run build:chat && npm run build:client
+# Khi đổi tag LibreChat: đổi FROM cho cùng tag với nhánh govexa.
+FROM registry.librechat.ai/librechat-ai/librechat:v0.8.9
+RUN rm -rf /app/client/dist /app/packages/api/dist /app/packages/data-schemas/dist \
+    /app/packages/data-provider/dist /app/packages/chat/dist
+COPY --chown=node:node client/dist /app/client/dist
+COPY --chown=node:node packages/api/dist /app/packages/api/dist
+COPY --chown=node:node packages/data-schemas/dist /app/packages/data-schemas/dist
+COPY --chown=node:node packages/data-provider/dist /app/packages/data-provider/dist
+COPY --chown=node:node packages/chat/dist /app/packages/chat/dist
+COPY --chown=node:node api/server /app/api/server
+COPY --chown=node:node config/govexa-seed.js /app/config/govexa-seed.js

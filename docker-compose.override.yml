@@ -1,0 +1,19 @@
+# GOVEXA: image = image chính thức v0.8.9 + client/dist và config.js của fork (Dockerfile.govexa).
+# Trước khi build: npm run build:client. Nạp librechat.yaml.
+services:
+  api:
+    image: govexa-librechat:0.8.9
+    build:
+      context: .
+      dockerfile: Dockerfile.govexa
+    volumes:
+      - type: bind
+        source: ./librechat.yaml
+        target: /app/librechat.yaml
+  # Mở cổng chỉ trên máy này để `npm run backend:dev` dùng được DB khi phát triển.
+  mongodb:
+    ports:
+      - '127.0.0.1:27017:27017'
+  meilisearch:
+    ports:
+      - '127.0.0.1:7700:7700'

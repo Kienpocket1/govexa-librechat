@@ -29,6 +29,8 @@ const groupSchema: Schema<IGroup> = new Schema<IGroup>(
         required: false,
       },
     ],
+    /** GOVEXA: trưởng phòng (cùng dạng ID với memberIds). */
+    leaderIds: { type: [String], default: undefined },
     source: {
       type: String,
       enum: ['local', 'entra'],

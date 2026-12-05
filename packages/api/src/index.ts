@@ -102,6 +102,8 @@ export * from './schedules';
 export * from './schedules/service';
 export * from './skills';
 export * from './favorites';
+/* GOVEXA */
+export * from './govexa';
 /* User */
 export * from './user';
 /* Agent Plugins */

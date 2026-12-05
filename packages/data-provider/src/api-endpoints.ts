@@ -248,6 +248,8 @@ export const forkConversation = () => `${conversationsRoot}/fork`;
 export const duplicateConversation = () => `${conversationsRoot}/duplicate`;
 
 export const projectsRoot = `${BASE_URL}/api/projects`;
+/** GOVEXA */
+export const govexa = (path: string): string => `${BASE_URL}/api/govexa/${path}`;
 
 export const projects = (params: q.ProjectListParams = {}) => {
   return `${projectsRoot}${buildQuery(params)}`;

@@ -7,8 +7,8 @@ import { getConfigDefaults, getEndpointField } from 'librechat-data-provider';
 import type { TEndpointsConfig } from 'librechat-data-provider';
 import type { NavLink } from '~/common';
 import { useGetEndpointsQuery, useGetStartupConfig, useInsightsAccessQuery } from '~/data-provider';
-import ConversationsSection from '~/components/UnifiedSidebar/ConversationsSection';
 import useSideNavLinks from '~/hooks/Nav/useSideNavLinks';
+import GovexaPanel from '~/components/Govexa/Panel';
 import { getRoutePanelLinks } from './routePanels';
 import { useAuthContext } from '~/hooks';
 import store from '~/store';
@@ -74,7 +74,7 @@ export default function useUnifiedSidebarLinks() {
       label: '',
       icon: MessagesSquare,
       id: 'conversations',
-      Component: ConversationsSection,
+      Component: GovexaPanel, // GOVEXA
     };
 
     if (

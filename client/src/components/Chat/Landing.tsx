@@ -161,15 +161,42 @@ export default function Landing({ centerFormOnLanding }: { centerFormOnLanding: 
     ? localize('com_ui_temporary')
     : (resolvedWelcome ?? scheduledGreeting);
 
+  /** GOVEXA: "Chào {tên}," + câu hỏi đậm + dòng phụ, không avatar. Tên gọi = từ cuối họ tên. */
+  const govexaGreeting = !name && !isTemporary;
+  const givenName = user?.name?.trim().split(/\s+/).pop();
+  /** Tiêu đề GOVEXA không chạy SplitText, nên tự báo "greeting settled" để ô nhập nhận focus. */
+  const govexaTitleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const el = govexaTitleRef.current;
+    if (!govexaGreeting || !el || settledAnnounced.current) {
+      return;
+    }
+    settledAnnounced.current = true;
+    const { right, top, height } = el.getBoundingClientRect();
+    announceGreetingSettled(right, top + height / 2);
+  }, [govexaGreeting]);
+
   return (
     <div
-      className={`flex h-full transform-gpu flex-col items-center justify-center pb-16 transition-all duration-200 ${centerFormOnLanding ? 'max-h-full sm:max-h-0' : 'max-h-full'} ${getDynamicMargin}`}
+      className={
+        govexaGreeting
+          ? /* GOVEXA: lời chào chiếm đúng chiều cao, cột (lời chào + ô nhập + phần dưới) căn giữa. */
+            'flex flex-col items-center pb-6'
+          : `flex h-full transform-gpu flex-col items-center justify-center pb-16 transition-all duration-200 ${centerFormOnLanding ? 'max-h-full sm:max-h-0' : 'max-h-full'} ${getDynamicMargin}`
+      }
     >
       <div ref={contentRef} className="flex flex-col items-center gap-0 p-2">
         <div
-          className={`flex ${textHasMultipleLines ? 'flex-col' : 'flex-col md:flex-row'} items-center justify-center gap-2`}
+          className={`flex ${textHasMultipleLines || govexaGreeting ? 'flex-col' : 'flex-col md:flex-row'} items-center justify-center gap-2`}
         >
-          <div className={`relative size-10 justify-center ${textHasMultipleLines ? 'mb-2' : ''}`}>
+          {govexaGreeting && givenName && (
+            <p className="text-text-primary text-2xl font-normal sm:text-3xl">
+              {localize('com_govexa_hello', { name: givenName })}
+            </p>
+          )}
+          <div
+            className={`relative size-10 justify-center ${textHasMultipleLines ? 'mb-2' : ''} ${govexaGreeting ? 'hidden' : ''}`}
+          >
             <div className="avatar-stroke size-full rounded-full dark:after:shadow-none">
               {isTemporary ? (
                 <div className={containerClassName}>
@@ -216,22 +243,37 @@ export default function Landing({ centerFormOnLanding }: { centerFormOnLanding: 
               />
             </div>
           ) : (
-            <SplitText
-              key={`split-text-${greetingText}${user?.name ? '-user' : ''}`}
-              text={greetingText}
-              className={`${getTextSizeClass(greetingText)} text-text-primary font-medium`}
-              delay={50}
-              textAlign="center"
-              animationFrom={greetingAnimationFrom}
-              animationTo={greetingAnimationTo}
-              easing={easings.easeOutCubic}
-              threshold={0}
-              rootMargin="0px"
-              onLineCountChange={handleLineCountChange}
-              onLetterAnimationComplete={handleTitleSettled}
-            />
+            !govexaGreeting && (
+              <SplitText
+                key={`split-text-${greetingText}${user?.name ? '-user' : ''}`}
+                text={greetingText}
+                className={`${getTextSizeClass(greetingText)} text-text-primary font-medium`}
+                delay={50}
+                textAlign="center"
+                animationFrom={greetingAnimationFrom}
+                animationTo={greetingAnimationTo}
+                easing={easings.easeOutCubic}
+                threshold={0}
+                rootMargin="0px"
+                onLineCountChange={handleLineCountChange}
+                onLetterAnimationComplete={handleTitleSettled}
+              />
+            )
+          )}
+          {govexaGreeting && (
+            <h1
+              ref={govexaTitleRef}
+              className="text-text-primary text-center text-2xl font-bold sm:text-4xl"
+            >
+              {greetingText}
+            </h1>
           )}
         </div>
+        {govexaGreeting && (
+          <p className="animate-fadeIn text-text-secondary mt-3 text-center text-base">
+            {localize('com_govexa_subtitle')}
+          </p>
+        )}
         <Description
           allowMedia
           description={description}

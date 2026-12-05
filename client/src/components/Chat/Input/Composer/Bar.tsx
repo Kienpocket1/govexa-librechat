@@ -12,6 +12,7 @@ import usePaletteEntries from '~/hooks/Input/usePaletteEntries';
 import MCPConfigDialog from '~/components/MCP/MCPConfigDialog';
 import useToolFavorites from '~/hooks/Input/useToolFavorites';
 import useChipPacking from '~/hooks/Input/useChipPacking';
+import SkillPick from '~/components/Govexa/SkillPick';
 import { useBadgeRowContext } from '~/Providers';
 import TokenUsage from '../TokenUsage';
 import { useLocalize } from '~/hooks';
@@ -419,6 +420,8 @@ function Bar({
             anchorRef={anchorRef}
           />
         </span>
+        {/* GOVEXA: nút mở danh sách kỹ năng (cùng popover với lệnh `$`). */}
+        {!dictating && <SkillPick index={index} disabled={disabled} />}
         {/* A box rather than `contents` so it has something to move: the split
             only puts chips here when they all fit on this line, so wrapping as
             one unit and wrapping as siblings come to the same layout. */}

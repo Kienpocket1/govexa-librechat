@@ -164,11 +164,11 @@ export default defineConfig(({ command }) => ({
       },
       includeAssets: [],
       manifest: {
-        name: 'LibreChat',
-        short_name: 'LibreChat',
+        name: 'GOVEXA', // GOVEXA
+        short_name: 'GOVEXA',
         display: 'standalone',
         background_color: '#000000',
-        theme_color: '#009688',
+        theme_color: '#03756c',
         icons: [
           {
             src: 'assets/favicon-32x32.png',

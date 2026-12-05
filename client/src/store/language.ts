@@ -21,9 +21,8 @@ const readStoredLang = () => {
 };
 
 const defaultLang = () => {
-  const userLang =
-    (typeof navigator !== 'undefined' ? navigator.language || navigator.languages?.[0] : null) ??
-    'en';
+  /** GOVEXA: mặc định tiếng Việt, không theo ngôn ngữ trình duyệt; người dùng vẫn đổi được. */
+  const userLang = 'vi';
   return Cookies.get('lang') || readStoredLang() || userLang;
 };
 

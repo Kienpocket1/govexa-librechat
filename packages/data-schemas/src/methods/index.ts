@@ -127,6 +127,7 @@ import { createShareMethods, type ShareMethods } from './share';
 import { createActionMethods, type ActionMethods } from './action';
 import { createAssistantMethods, type AssistantMethods } from './assistant';
 import { createBannerMethods, type BannerMethods } from './banner';
+import { createGovexaMethods, type GovexaMethods } from './govexa';
 import { createToolCallMethods, type ToolCallMethods } from './toolCall';
 import { createCategoriesMethods, type CategoriesMethods } from './categories';
 import { createPresetMethods, type PresetMethods } from './preset';
@@ -341,6 +342,7 @@ export type AllMethods = PermissionPrincipalStorage &
   ActionMethods &
   AssistantMethods &
   BannerMethods &
+  GovexaMethods &
   ToolCallMethods &
   CategoriesMethods &
   PresetMethods &
@@ -596,6 +598,7 @@ export function createMethods(
     ...actionMethods,
     ...createAssistantMethods(mongoose),
     ...createBannerMethods(mongoose),
+    ...createGovexaMethods(mongoose),
     ...createToolCallMethods(mongoose),
     ...createCategoriesMethods(mongoose),
     ...createPresetMethods(mongoose),
@@ -673,6 +676,7 @@ export type {
   ActionMethods,
   AssistantMethods,
   BannerMethods,
+  GovexaMethods,
   ToolCallMethods,
   CategoriesMethods,
   PresetMethods,
@@ -733,3 +737,15 @@ export type {
 export { recordAgentEventActorReceiptMetric, setAgentEventActorReceiptMetricObserver };
 
 export { createToolFavoriteMethods } from './favorite';
+
+/** GOVEXA */
+export type {
+  GovexaTaskDoc,
+  GovexaThreadDoc,
+  GovexaTaskFilter,
+  GovexaMessageDoc,
+  GovexaDepartment,
+  GovexaRecurringDoc,
+  GovexaUserSummary,
+  GovexaNotificationDoc,
+} from './govexa';

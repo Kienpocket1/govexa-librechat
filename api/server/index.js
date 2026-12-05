@@ -51,6 +51,7 @@ const {
   preAuthTenantMiddleware,
   requestContextMiddleware,
   registerShutdownTask,
+  startGovexaLoop,
   getRemainingShutdownMs,
   registerBackgroundTaskShutdown,
   configureServerTimeouts,
@@ -502,6 +503,7 @@ const startServer = async () => {
   app.use('/api/permissions', routes.accessPermissions);
 
   app.use('/api/tags', routes.tags);
+  app.use('/api/govexa', routes.govexa); // GOVEXA
   app.use('/api/mcp', routes.mcp);
   app.use('/api/rum', routes.rum);
 
@@ -580,6 +582,8 @@ const startServer = async () => {
         idlePolling: appConfig?.endpoints?.agents?.eventDriven?.idlePolling,
       });
       const scheduleEngineArmed = (await initializeScheduleEngine()) != null;
+      // GOVEXA: vòng nền sinh việc định kỳ và báo hạn.
+      registerShutdownTask('govexa loop', startGovexaLoop(require('~/models')), { priority: 100 });
       await initializeChannelFeedback();
       registerShutdownTask('channel feedback export', stopChannelFeedback, { priority: 100 });
       registerShutdownTask('channel authority cleanup', stopChannelCleanup, { priority: 100 });

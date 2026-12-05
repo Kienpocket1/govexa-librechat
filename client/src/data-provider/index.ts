@@ -11,6 +11,8 @@ export * from './Memories';
 export * from './Messages';
 export * from './Misc';
 export * from './Projects';
+/* GOVEXA */
+export * from './Govexa';
 /* Scheduled chats */
 export * from './Schedules';
 export * from './Subagents';

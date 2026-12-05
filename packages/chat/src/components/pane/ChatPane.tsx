@@ -109,7 +109,7 @@ export default function ChatPane(props: ChatPaneProps): ReactElement {
                  column instead, greeting and composer together, so it holds the same band back
                  here. Without it the composer lands 4px right of where a conversation puts it
                  and slides sideways on the way in. */
-              'scrollbar-gutter-spacer flex-1 items-center justify-end sm:justify-center'
+              'scrollbar-gutter-spacer flex-1 items-center justify-end overflow-y-auto pt-14 sm:justify-center-safe' // GOVEXA: safe + cuộn để lời chào không bị cắt khi trang chủ dài
             : 'h-full overflow-y-auto',
           !isLanding && badge != null && 'pt-9',
         )}
